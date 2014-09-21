@@ -5,7 +5,7 @@ Welcome to the GITDOC wiki!
 * [La suite du TP](https://github.com/tpaskap/GITDOC/blob/master/pdf/git_TP1.pdf)
 
 | Matin            | Pause Midi     |  Aprés Midi    |
-| -------------    |:------------- :| -----:         |
+| -------------    |:-------------: |         -----: |
 |  (9h15 - 12h30)  | (12h30-13h30)  | (13h30-18h00)  |
 | La présentation  |                |                |
 |                  |                | Le début du TP |

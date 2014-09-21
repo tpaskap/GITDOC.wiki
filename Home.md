@@ -1,3 +1,4 @@
 Welcome to the GITDOC wiki!
 
-* [début du TP](https://github.com/tpaskap/GITDOC/blob/master/tp/git_TP0.md)
+* [La présentation](https://github.com/tpaskap/GITDOC/blob/master/ppt/FR_Formation_GIT.pps)
+* [Le début du TP](https://github.com/tpaskap/GITDOC/blob/master/tp/git_TP0.md)

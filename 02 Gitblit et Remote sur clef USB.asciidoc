@@ -166,12 +166,12 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   branches  config  description  HEAD  hooks  info  objects  refs
 
   ✔ ~/WORKDIR/test1 [master|✔]
-  08:50 $  git remote add *key* file:///media/LKAPPEL/GIT/dev/test1
+  08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
 
   ✔ ~/WORKDIR/test1 [master|✔]
   08:59 $ git remote -v
-  *key*           file:///media/LKAPPEL/GIT/dev/test1 (fetch)
-  *key*           file:///media/LKAPPEL/GIT/dev/test1 (push)
+  key           file:///media/LKAPPEL/GIT/dev/test1 (fetch)
+  key           file:///media/LKAPPEL/GIT/dev/test1 (push)
   origin        ssh://laurent@192.168.0.100:29418/dev/test1.git (fetch)
   origin        ssh://laurent@192.168.0.100:29418/dev/test1.git (push)
 
@@ -181,7 +181,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
     remotes/origin/master 934db47 new file:   README.md
 
   ✔ ~/WORKDIR/test1 [master|✔]
-  09:03 $ git push -u *key* master
+  09:03 $ git push -u key master
   Counting objects: 3, done.
   Writing objects: 100% (3/3), 261 bytes, done.
   Total 3 (delta 0), reused 0 (delta 0)
@@ -192,7 +192,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 
   ✔ ~/WORKDIR/test1 [master|✔]
   09:04 $ git branch -avv
-  * master                934db47 [*key*/master] new file:   README.md
+  * master                934db47 [key/master] new file:   README.md
     remotes/key/master    934db47 new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
   ✔ ~/WORKDIR/test1 [master|✔]
@@ -229,7 +229,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   Branch master set up to track remote branch master from key.
 
   ✔ ~/WORKDIR/test2 [master|✔]
-  09:16 $ git push -u *key* --all
+  09:16 $ git push -u key --all
   Total 0 (delta 0), reused 0 (delta 0)
   To file:///media/LKAPPEL/GIT/dev/test2
    * [new branch]      ticket/1 -> ticket/1
@@ -242,10 +242,10 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 
   ✔ ~/WORKDIR/test2 [master|✔]
   09:16 $ git branch -avv
-  * master                  2b09719 [*key*/master] Merged #3 "ticket pour creer une nouvelle branche"
-    ticket/1                4cc3244 [*key*/ticket/1] modified:   LISEZMOI.md
-    ticket/2                addb97a [*key*/ticket/2] upcase text
-    ticket/3                2594c6b [*key*/ticket/3] lowcase test2d
+  * master                  2b09719 [key/master] Merged #3 "ticket pour creer une nouvelle branche"
+    ticket/1                4cc3244 [key/ticket/1] modified:   LISEZMOI.md
+    ticket/2                addb97a [key/ticket/2] upcase text
+    ticket/3                2594c6b [key/ticket/3] lowcase test2d
     remotes/key/master      2b09719 Merged #3 "ticket pour creer une nouvelle branche"
     remotes/key/ticket/1    4cc3244 modified:   LISEZMOI.md
     remotes/key/ticket/2    addb97a upcase text

@@ -89,6 +89,7 @@ laurent@debian:~$
 
 
 14:30 $ git branch -avv
+----
 * master                            0d80b90 [nas/master] fix README
   topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
   topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
@@ -104,7 +105,7 @@ laurent@debian:~$
   remotes/origin/topic/gitslide     2808982 ignore fichiers générés
   remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
   remotes/origin/topic/sortfile     912bebd trie modules et fichiers
-
+---
 
 
 14:38 $ git branch master --set-upstream origin/master

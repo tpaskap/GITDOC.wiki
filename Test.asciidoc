@@ -1,5 +1,6 @@
 == Test ==
 
+=== Amorcer un projet sous Gitblit ===
 
 Empty Repository
 
@@ -8,9 +9,6 @@ doc/projdoc.git is an empty repository and can not be viewed by Gitblit.
 Please push some commits to
 [push authentifié] URL
 ssh://laurent@192.168.0.100:29418/doc/projdoc.git
-RW+
-Git
-SmartGit/Hg
 
 After you have pushed commits you may refresh this page to view your repository.
 Git Command-Line Syntax
@@ -31,26 +29,9 @@ git remote add upstream <upstream repository url>
 Learn Git
 If you are unsure how to use this information, consider reviewing the Git Community Book or Pro Git for a better understanding on how to use Git.
 
-Open Source Git Clients
-
-    Git - the official, command-line Git
-    TortoiseGit - Windows file explorer integration (requires official, command-line Git)
-    Eclipse/EGit - Git for the Eclipse IDE (based on JGit, like Gitblit)
-    Git Extensions - C# frontend for Git that features Windows Explorer and Visual Studio integration
-    GitX-dev - a Mac OS X Git client
-
-Commercial/Closed-Source Git Clients
-
-    SmartGit/Hg - A Java Git and Mercurial client for Windows, Mac, and Linux
-    SourceTree - A free Git and Mercurial client for Windows & Mac
-    Tower - a Mac OS X Git client
-
-
-
 laurent@debian:~$ ssh -l laurent -p 29418 192.168.0.100
 Password authentication
 Password:
-
 
  Gitblit v1.5.1
 
@@ -65,7 +46,6 @@ Password:
  You may clone a repository with the following Git syntax:
 
    git clone ssh://laurent@DiskStation:29418/REPOSITORY.git
-
 
  You may upload an SSH public key with the following syntax:
 
@@ -85,11 +65,11 @@ Available command dispatchers are:
 See 'COMMAND --help' for more information.
 
 Connection to 192.168.0.100 closed.
+
 laurent@debian:~$
 
-
 14:30 $ git branch -avv
-----
+
 * master                            0d80b90 [nas/master] fix README
   topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
   topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
@@ -105,14 +85,12 @@ laurent@debian:~$
   remotes/origin/topic/gitslide     2808982 ignore fichiers générés
   remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
   remotes/origin/topic/sortfile     912bebd trie modules et fichiers
----
-
 
 14:38 $ git branch master --set-upstream origin/master
 Branch master set up to track remote branch master from origin.
 
-
 14:39 $ git branch -avv
+
 * master                            0d80b90 [origin/master] fix README
   topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
   topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
@@ -130,43 +108,35 @@ Branch master set up to track remote branch master from origin.
   remotes/origin/topic/sortfile     912bebd trie modules et fichiers
 
 
-Implementer un ticker
-git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
-cd projdoc
-git checkout -b ticket/2 origin/master
-...
-git push --set-upstream origin ticket/2
+=== Implementer un ticket ===
+
+  $> git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+  $> cd projdoc
+  $> git checkout -b ticket/2 origin/master
+  ...
+  $> git push --set-upstream origin ticket/2
 
 
-
-Tester et Approuver un ticket
+=== Tester et Approuver un ticket ===
 
 Checkout avec la ligne de commande
 
 Vous pouvez checkout et tester ces changements localement depuis votre clone de ce dépôt.
 Git
 
-Etape 1: Fetch the current patchset  run this from your project directory
+- Etape 1: Fetch the current patchset  run this from your project directory
 
 git fetch origin
 
-Etape 2: Checkout the patchset to a new branch and review
+- Etape 2: Checkout the patchset to a new branch and review
 
-git checkout ticket/2 && git pull --ff-only
-OR
-git checkout ticket/2 && git reset --hard origin/ticket/2
-
-
+  git checkout ticket/2 && git pull --ff-only
+  OR
+  git checkout ticket/2 && git reset --hard origin/ticket/2
 
 
-Barnum outil de correctifs de Gitblit (à propos)
+=== Merger un ticket ===
 
-Fetch & checkout the current patchset to a review branch
-
-pt checkout 2
-
-
-Merger un ticket
 Ce patchset peut être automatiquement fusionné (mergé) vers master.
 Ce patchset peut aussi être fusionné (mergé) vers master depuis la ligne de commande.
 Merging via command line
@@ -174,49 +144,49 @@ Merging via command line
 If you do not want to use the merge button or an automatic merge cannot be performed, you can perform a manual merge on the command line.
 Git
 
-Etape 1: Check out a new branch to review the changes  run this from your project directory
+- Etape 1: Check out a new branch to review the changes  run this from your project directory
 
-git checkout -b ticket-2 master
+  git checkout -b ticket-2 master
 
-Etape 2: Apportez les changements et les avis proposés
+- Etape 2: Apportez les changements et les avis proposés
 
-git pull origin ticket/2
+  git pull origin ticket/2
 
-Etape 3: Merger les changements proposés et mettre à jour le serveur
+- Etape 3: Merger les changements proposés et mettre à jour le serveur
 
-git checkout master
-git merge ticket-2
-git push origin master
-git branch -d ticket-2
-
+  git checkout master
+  git merge ticket-2
+  git push origin master
+  git branch -d ticket-2
 
 
 how do I change the remote a git branch is tracking?
-git branch --set-upstream topic/gitdoc origin/topic/gitdoc
+
+  git branch --set-upstream topic/gitdoc origin/topic/gitdoc
+
+=== remame remote ===
+
+  git remote rename origin old-origin
+  git remote rename new-origin origin
 
 
-remame remote
-git remote rename origin old-origin
-git remote rename new-origin origin
+=== rename url remote ===
+
+  git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
 
 
-rename url remote
-git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
+Ajout d'un remote sur une clef
 
-
-Ajout un repository sur ma clef
-
-laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
-laurent@debian:/media/LKAPPEL/GIT$ cd dev/test1/
-laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
-laurent@debian:/media/LKAPPEL/GIT/dev/test1$ git init --bare
-Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test1/
-laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
-branches  config  description  HEAD  hooks  info  objects  refs
-
+  laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
+  laurent@debian:/media/LKAPPEL/GIT$ cd dev/test1/
+  laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
+  laurent@debian:/media/LKAPPEL/GIT/dev/test1$ git init --bare
+  Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test1/
+  laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
+  branches  config  description  HEAD  hooks  info  objects  refs
 
 ✔ ~/WORKDIR/test1 [master|✔]
-08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
+  08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
 
 ✔ ~/WORKDIR/test1 [master|✔]
 08:59 $ git remote -v

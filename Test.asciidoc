@@ -66,11 +66,11 @@ See 'COMMAND --help' for more information.
 
 Connection to 192.168.0.100 closed.
 
-laurent@debian:~$
+  laurent@debian:~$
 
-14:30 $ git branch -avv
+  14:30 $ git branch -avv
 
-* master                            0d80b90 [nas/master] fix README
+  * master                            0d80b90 [nas/master] fix README
   topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
   topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
   remotes/nas/master                0d80b90 fix README
@@ -86,12 +86,12 @@ laurent@debian:~$
   remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
   remotes/origin/topic/sortfile     912bebd trie modules et fichiers
 
-14:38 $ git branch master --set-upstream origin/master
-Branch master set up to track remote branch master from origin.
+  14:38 $ git branch master --set-upstream origin/master
+  Branch master set up to track remote branch master from origin.
 
-14:39 $ git branch -avv
+  14:39 $ git branch -avv
 
-* master                            0d80b90 [origin/master] fix README
+  * master                            0d80b90 [origin/master] fix README
   topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
   topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
   remotes/nas/master                0d80b90 fix README
@@ -119,21 +119,18 @@ Branch master set up to track remote branch master from origin.
 
 === Tester et Approuver un ticket ===
 
-Checkout avec la ligne de commande
-
 Vous pouvez checkout et tester ces changements localement depuis votre clone de ce dépôt.
 Git
 
 - Etape 1: Fetch the current patchset  run this from your project directory
 
-git fetch origin
+  git fetch origin
 
 - Etape 2: Checkout the patchset to a new branch and review
 
   git checkout ticket/2 && git pull --ff-only
   OR
   git checkout ticket/2 && git reset --hard origin/ticket/2
-
 
 === Merger un ticket ===
 
@@ -142,7 +139,6 @@ Ce patchset peut aussi être fusionné (mergé) vers master depuis la ligne de c
 Merging via command line
 
 If you do not want to use the merge button or an automatic merge cannot be performed, you can perform a manual merge on the command line.
-Git
 
 - Etape 1: Check out a new branch to review the changes  run this from your project directory
 
@@ -159,7 +155,6 @@ Git
   git push origin master
   git branch -d ticket-2
 
-
 how do I change the remote a git branch is tracking?
 
   git branch --set-upstream topic/gitdoc origin/topic/gitdoc
@@ -170,12 +165,12 @@ how do I change the remote a git branch is tracking?
   git remote rename new-origin origin
 
 
-=== rename url remote ===
+=== Rename url remote ===
 
   git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
 
 
-Ajout d'un remote sur une clef
+=== Ajout d'un remote sur une clef ===
 
   laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
   laurent@debian:/media/LKAPPEL/GIT$ cd dev/test1/
@@ -185,134 +180,130 @@ Ajout d'un remote sur une clef
   laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
   branches  config  description  HEAD  hooks  info  objects  refs
 
-✔ ~/WORKDIR/test1 [master|✔]
+  ✔ ~/WORKDIR/test1 [master|✔]
   08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
 
-✔ ~/WORKDIR/test1 [master|✔]
-08:59 $ git remote -v
-key	file:///media/LKAPPEL/GIT/dev/test1 (fetch)
-key	file:///media/LKAPPEL/GIT/dev/test1 (push)
-origin	ssh://laurent@192.168.0.100:29418/dev/test1.git (fetch)
-origin	ssh://laurent@192.168.0.100:29418/dev/test1.git (push)
+  ✔ ~/WORKDIR/test1 [master|✔]
+  08:59 $ git remote -v
+  key	file:///media/LKAPPEL/GIT/dev/test1 (fetch)
+  key	file:///media/LKAPPEL/GIT/dev/test1 (push)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test1.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test1.git (push)
 
-✔ ~/WORKDIR/test1 [master|✔]
-08:51 $ git branch -avv
-* master                934db47 [origin/master] new file:   README.md
-  remotes/origin/master 934db47 new file:   README.md
+  ✔ ~/WORKDIR/test1 [master|✔]
+  08:51 $ git branch -avv
+  * master                934db47 [origin/master] new file:   README.md
+    remotes/origin/master 934db47 new file:   README.md
 
+  ✔ ~/WORKDIR/test1 [master|✔]
+  09:03 $ git push -u key master
+  Counting objects: 3, done.
+  Writing objects: 100% (3/3), 261 bytes, done.
+  Total 3 (delta 0), reused 0 (delta 0)
+  Unpacking objects: 100% (3/3), done.
+  To file:///media/LKAPPEL/GIT/dev/test1
+   * [new branch]      master -> master
+  Branch master set up to track remote branch master from key.
 
-✘ ~/WORKDIR/test1 [master|✔]
-09:03 $ git push -u key master
-Counting objects: 3, done.
-Writing objects: 100% (3/3), 261 bytes, done.
-Total 3 (delta 0), reused 0 (delta 0)
-Unpacking objects: 100% (3/3), done.
-To file:///media/LKAPPEL/GIT/dev/test1
- * [new branch]      master -> master
-Branch master set up to track remote branch master from key.
-✔ ~/WORKDIR/test1 [master|✔]
-09:04 $ git branch -avv
-* master                934db47 [key/master] new file:   README.md
-  remotes/key/master    934db47 new file:   README.md
-  remotes/origin/master 934db47 new file:   README.md
-✔ ~/WORKDIR/test1 [master|✔]
+  ✔ ~/WORKDIR/test1 [master|✔]
+  09:04 $ git branch -avv
+  * master                934db47 [key/master] new file:   README.md
+    remotes/key/master    934db47 new file:   README.md
+    remotes/origin/master 934db47 new file:   README.md
+  ✔ ~/WORKDIR/test1 [master|✔]
 
-
-
-laurent@debian:/media/LKAPPEL/GIT/dev/test2$ git init --bare
-Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test2/
-laurent@debian:/media/LKAPPEL/GIT/dev/test2$ ls
-branches  config  description  HEAD  hooks  info  objects  refs
+  laurent@debian:/media/LKAPPEL/GIT/dev/test2$ git init --bare
+  Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test2/
+  laurent@debian:/media/LKAPPEL/GIT/dev/test2$ ls
+  branches  config  description  HEAD  hooks  info  objects  refs
 
 
-✔ ~/WORKDIR/test2 [master|✔]
-09:14 $ git remote -v
-origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
-origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:14 $ git remote -v
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
 
-✔ ~/WORKDIR/test2 [master|✔]
-09:15 $ git remote add key file:///media/LKAPPEL/GIT/dev/test2
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:15 $ git remote add key file:///media/LKAPPEL/GIT/dev/test2
 
-✔ ~/WORKDIR/test2 [master|✔]
-09:15 $ git remote -v
-key	file:///media/LKAPPEL/GIT/dev/test2 (fetch)
-key	file:///media/LKAPPEL/GIT/dev/test2 (push)
-origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
-origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:15 $ git remote -v
+  key	file:///media/LKAPPEL/GIT/dev/test2 (fetch)
+  key	file:///media/LKAPPEL/GIT/dev/test2 (push)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
 
-✘ ~/WORKDIR/test2 [master|✔]
-09:15 $ git push -u key master
-Counting objects: 14, done.
-Compressing objects: 100% (6/6), done.
-Writing objects: 100% (14/14), 1.31 KiB, done.
-Total 14 (delta 0), reused 0 (delta 0)
-Unpacking objects: 100% (14/14), done.
-To file:///media/LKAPPEL/GIT/dev/test2
- * [new branch]      master -> master
-Branch master set up to track remote branch master from key.
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:15 $ git push -u key master
+  Counting objects: 14, done.
+  Compressing objects: 100% (6/6), done.
+  Writing objects: 100% (14/14), 1.31 KiB, done.
+  Total 14 (delta 0), reused 0 (delta 0)
+  Unpacking objects: 100% (14/14), done.
+  To file:///media/LKAPPEL/GIT/dev/test2
+   * [new branch]      master -> master
+  Branch master set up to track remote branch master from key.
 
-✔ ~/WORKDIR/test2 [master|✔]
-09:16 $ git push -u key --all
-Total 0 (delta 0), reused 0 (delta 0)
-To file:///media/LKAPPEL/GIT/dev/test2
- * [new branch]      ticket/1 -> ticket/1
- * [new branch]      ticket/2 -> ticket/2
- * [new branch]      ticket/3 -> ticket/3
-Branch master set up to track remote branch master from key.
-Branch ticket/1 set up to track remote branch ticket/1 from key.
-Branch ticket/2 set up to track remote branch ticket/2 from key.
-Branch ticket/3 set up to track remote branch ticket/3 from key.
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:16 $ git push -u key --all
+  Total 0 (delta 0), reused 0 (delta 0)
+  To file:///media/LKAPPEL/GIT/dev/test2
+   * [new branch]      ticket/1 -> ticket/1
+   * [new branch]      ticket/2 -> ticket/2
+   * [new branch]      ticket/3 -> ticket/3
+  Branch master set up to track remote branch master from key.
+  Branch ticket/1 set up to track remote branch ticket/1 from key.
+  Branch ticket/2 set up to track remote branch ticket/2 from key.
+  Branch ticket/3 set up to track remote branch ticket/3 from key.
 
-✔ ~/WORKDIR/test2 [master|✔]
-09:16 $ git branch -avv
-* master                  2b09719 [key/master] Merged #3 "ticket pour creer une nouvelle branche"
-  ticket/1                4cc3244 [key/ticket/1] modified:   LISEZMOI.md
-  ticket/2                addb97a [key/ticket/2] upcase text
-  ticket/3                2594c6b [key/ticket/3] lowcase test2d
-  remotes/key/master      2b09719 Merged #3 "ticket pour creer une nouvelle branche"
-  remotes/key/ticket/1    4cc3244 modified:   LISEZMOI.md
-  remotes/key/ticket/2    addb97a upcase text
-  remotes/key/ticket/3    2594c6b lowcase test2d
-  remotes/origin/master   2b09719 Merged #3 "ticket pour creer une nouvelle branche"
-  remotes/origin/ticket/1 4cc3244 modified:   LISEZMOI.md
-  remotes/origin/ticket/3 2594c6b lowcase test2d
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:16 $ git branch -avv
+  * master                  2b09719 [key/master] Merged #3 "ticket pour creer une nouvelle branche"
+    ticket/1                4cc3244 [key/ticket/1] modified:   LISEZMOI.md
+    ticket/2                addb97a [key/ticket/2] upcase text
+    ticket/3                2594c6b [key/ticket/3] lowcase test2d
+    remotes/key/master      2b09719 Merged #3 "ticket pour creer une nouvelle branche"
+    remotes/key/ticket/1    4cc3244 modified:   LISEZMOI.md
+    remotes/key/ticket/2    addb97a upcase text
+    remotes/key/ticket/3    2594c6b lowcase test2d
+    remotes/origin/master   2b09719 Merged #3 "ticket pour creer une nouvelle branche"
+    remotes/origin/ticket/1 4cc3244 modified:   LISEZMOI.md
+    remotes/origin/ticket/3 2594c6b lowcase test2d
 
+  laurent@debian:~/WORKDIR$ cd app1/
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git remote -v
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
 
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git remote add key file:///media/LKAPPEL/GIT/dev/app1
 
-laurent@debian:~/WORKDIR$ cd app1/
-✔ ~/WORKDIR/app1 [master|✔]
-09:19 $ git remote -v
-origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
-origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git remote -v
+  key	file:///media/LKAPPEL/GIT/dev/app1 (fetch)
+  key	file:///media/LKAPPEL/GIT/dev/app1 (push)
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
 
-✔ ~/WORKDIR/app1 [master|✔]
-09:19 $ git remote add key file:///media/LKAPPEL/GIT/dev/app1
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git branch -avv
+  * master                265944a [origin/master] new file:   postinit.json
+    remotes/origin/master 265944a new file:   postinit.json
 
-✔ ~/WORKDIR/app1 [master|✔]
-09:19 $ git remote -v
-key	file:///media/LKAPPEL/GIT/dev/app1 (fetch)
-key	file:///media/LKAPPEL/GIT/dev/app1 (push)
-origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
-origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git push -u key --all
+  Counting objects: 3, done.
+  Compressing objects: 100% (2/2), done.
+  Writing objects: 100% (3/3), 471 bytes, done.
+  Total 3 (delta 0), reused 0 (delta 0)
+  Unpacking objects: 100% (3/3), done.
+  To file:///media/LKAPPEL/GIT/dev/app1
+   * [new branch]      master -> master
+  Branch master set up to track remote branch master from key.
 
-✔ ~/WORKDIR/app1 [master|✔]
-09:19 $ git branch -avv
-* master                265944a [origin/master] new file:   postinit.json
-  remotes/origin/master 265944a new file:   postinit.json
-
-✔ ~/WORKDIR/app1 [master|✔]
-09:19 $ git push -u key --all
-Counting objects: 3, done.
-Compressing objects: 100% (2/2), done.
-Writing objects: 100% (3/3), 471 bytes, done.
-Total 3 (delta 0), reused 0 (delta 0)
-Unpacking objects: 100% (3/3), done.
-To file:///media/LKAPPEL/GIT/dev/app1
- * [new branch]      master -> master
-Branch master set up to track remote branch master from key.
-
-✔ ~/WORKDIR/app1 [master|✔]
-09:19 $ git branch -avv
-* master                265944a [key/master] new file:   postinit.json
-  remotes/key/master    265944a new file:   postinit.json
-  remotes/origin/master 265944a new file:   postinit.json
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git branch -avv
+  * master                265944a [key/master] new file:   postinit.json
+    remotes/key/master    265944a new file:   postinit.json
+    remotes/origin/master 265944a new file:   postinit.json

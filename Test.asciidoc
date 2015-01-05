@@ -45,34 +45,32 @@ Commercial/Closed-Source Git Clients
     SourceTree - A free Git and Mercurial client for Windows & Mac
     Tower - a Mac OS X Git client
 
-+++++++++++++++++++++++++++++++++
+
 
 laurent@debian:~$ ssh -l laurent -p 29418 192.168.0.100
 Password authentication
 Password:
 
-════════════════════════════════════════════════════════════════════════
+
  Gitblit v1.5.1
-════════════════════════════════════════════════════════════════════════
+
 
  Hi Laurent, you have successfully connected over SSH.
  Interactive shells are not available.
 
    client:   SSH-2.0-OpenSSH_6.0p1 Debian-4+deb7u2
 
-────────────────────────────────────────────────────────────────────────
+
 
  You may clone a repository with the following Git syntax:
 
    git clone ssh://laurent@DiskStation:29418/REPOSITORY.git
 
-────────────────────────────────────────────────────────────────────────
 
  You may upload an SSH public key with the following syntax:
 
    cat ~/.ssh/id_rsa.pub | ssh -l laurent -p 29418 DiskStation keys add
 
-────────────────────────────────────────────────────────────────────────
 
 Available commands are:
 
@@ -89,7 +87,7 @@ See 'COMMAND --help' for more information.
 Connection to 192.168.0.100 closed.
 laurent@debian:~$
 
-+++++++++++++++++
+
 14:30 $ git branch -avv
 * master                            0d80b90 [nas/master] fix README
   topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
@@ -130,7 +128,6 @@ Branch master set up to track remote branch master from origin.
   remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
   remotes/origin/topic/sortfile     912bebd trie modules et fichiers
 
-+++++++++++++++++++++++++++++
 
 Implementer un ticker
 git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
@@ -139,7 +136,7 @@ git checkout -b ticket/2 origin/master
 ...
 git push --set-upstream origin ticket/2
 
-+++++++++++++++++++++++++++++
+
 
 Tester et Approuver un ticket
 
@@ -168,9 +165,6 @@ Fetch & checkout the current patchset to a review branch
 pt checkout 2
 
 
-
-
-++++++++++++++++++
 Merger un ticket
 Ce patchset peut être automatiquement fusionné (mergé) vers master.
 Ce patchset peut aussi être fusionné (mergé) vers master depuis la ligne de commande.
@@ -194,22 +188,21 @@ git merge ticket-2
 git push origin master
 git branch -d ticket-2
 
-+++++++++++++
+
 
 how do I change the remote a git branch is tracking?
 git branch --set-upstream topic/gitdoc origin/topic/gitdoc
 
-++++++++++++
 
 remame remote
 git remote rename origin old-origin
 git remote rename new-origin origin
 
-++++++++++++
+
 rename url remote
 git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
 
-++++++++++++
+
 Ajout un repository sur ma clef
 
 laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
@@ -253,7 +246,7 @@ Branch master set up to track remote branch master from key.
   remotes/origin/master 934db47 new file:   README.md
 ✔ ~/WORKDIR/test1 [master|✔]
 
-++++
+
 
 laurent@debian:/media/LKAPPEL/GIT/dev/test2$ git init --bare
 Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test2/
@@ -265,8 +258,10 @@ branches  config  description  HEAD  hooks  info  objects  refs
 09:14 $ git remote -v
 origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
 origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
+
 ✔ ~/WORKDIR/test2 [master|✔]
 09:15 $ git remote add key file:///media/LKAPPEL/GIT/dev/test2
+
 ✔ ~/WORKDIR/test2 [master|✔]
 09:15 $ git remote -v
 key	file:///media/LKAPPEL/GIT/dev/test2 (fetch)
@@ -284,6 +279,7 @@ Unpacking objects: 100% (14/14), done.
 To file:///media/LKAPPEL/GIT/dev/test2
  * [new branch]      master -> master
 Branch master set up to track remote branch master from key.
+
 ✔ ~/WORKDIR/test2 [master|✔]
 09:16 $ git push -u key --all
 Total 0 (delta 0), reused 0 (delta 0)
@@ -295,6 +291,7 @@ Branch master set up to track remote branch master from key.
 Branch ticket/1 set up to track remote branch ticket/1 from key.
 Branch ticket/2 set up to track remote branch ticket/2 from key.
 Branch ticket/3 set up to track remote branch ticket/3 from key.
+
 ✔ ~/WORKDIR/test2 [master|✔]
 09:16 $ git branch -avv
 * master                  2b09719 [key/master] Merged #3 "ticket pour creer une nouvelle branche"
@@ -308,25 +305,30 @@ Branch ticket/3 set up to track remote branch ticket/3 from key.
   remotes/origin/master   2b09719 Merged #3 "ticket pour creer une nouvelle branche"
   remotes/origin/ticket/1 4cc3244 modified:   LISEZMOI.md
   remotes/origin/ticket/3 2594c6b lowcase test2d
-++++++++
+
+
 
 laurent@debian:~/WORKDIR$ cd app1/
 ✔ ~/WORKDIR/app1 [master|✔]
 09:19 $ git remote -v
 origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
 origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
+
 ✔ ~/WORKDIR/app1 [master|✔]
 09:19 $ git remote add key file:///media/LKAPPEL/GIT/dev/app1
+
 ✔ ~/WORKDIR/app1 [master|✔]
 09:19 $ git remote -v
 key	file:///media/LKAPPEL/GIT/dev/app1 (fetch)
 key	file:///media/LKAPPEL/GIT/dev/app1 (push)
 origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
 origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
+
 ✔ ~/WORKDIR/app1 [master|✔]
 09:19 $ git branch -avv
 * master                265944a [origin/master] new file:   postinit.json
   remotes/origin/master 265944a new file:   postinit.json
+
 ✔ ~/WORKDIR/app1 [master|✔]
 09:19 $ git push -u key --all
 Counting objects: 3, done.
@@ -337,6 +339,7 @@ Unpacking objects: 100% (3/3), done.
 To file:///media/LKAPPEL/GIT/dev/app1
  * [new branch]      master -> master
 Branch master set up to track remote branch master from key.
+
 ✔ ~/WORKDIR/app1 [master|✔]
 09:19 $ git branch -avv
 * master                265944a [key/master] new file:   postinit.json

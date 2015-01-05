@@ -1,5 +1,3 @@
-== Test ==
-
 === Amorcer un projet sous Gitblit ===
 
 Empty Repository
@@ -21,9 +19,9 @@ If you already have a local Git repository with commits, then you may add this r
 
 [source,sh]
 --------------------------------------------------------------------------
-  git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
-  git push -u origin --all
-  git push -u origin --tags
+git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+git push -u origin --all
+git push -u origin --tags
 --------------------------------------------------------------------------
 
 If your repository is meant to be kept in sync with an upstream repository, then you may add it.

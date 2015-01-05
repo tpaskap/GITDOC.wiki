@@ -118,9 +118,11 @@ Creer un ticket sous l'IHM Web GitBlit => nommage automatique ticket/2
 Vous pouvez faire un checkout et tester ces changements localement depuis votre clone de ce dépôt.
 
 - Etape 1: Fetch the current patchset  run this from your project directory
+  
   git fetch origin
 
 - Etape 2: Checkout the patchset to a new branch and review
+  
   git checkout ticket/2 && git pull --ff-only
   OR
   git checkout ticket/2 && git reset --hard origin/ticket/2
@@ -134,9 +136,11 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 
 - Etape 1: Check out a new branch to review the changes
   Run this from your project directory
+  
   git checkout -b ticket-2 master
 
 - Etape 2: Apportez les changements et les avis proposés
+  
   git pull origin ticket/2
 
 - Etape 3: Merger les changements proposés et mettre à jour le serveur

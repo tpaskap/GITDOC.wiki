@@ -37,7 +37,6 @@ Password:
 
  Gitblit v1.5.1
 
-
  Hi Laurent, you have successfully connected over SSH.
  Interactive shells are not available.
    client:   SSH-2.0-OpenSSH_6.0p1 Debian-4+deb7u2
@@ -136,37 +135,30 @@ Merging via command line
 If you do not want to use the merge button or an automatic merge cannot be performed, you can perform a manual merge on the command line.
 
 - Etape 1: Check out a new branch to review the changes  run this from your project directory
-
   git checkout -b ticket-2 master
 
 - Etape 2: Apportez les changements et les avis proposés
-
   git pull origin ticket/2
 
 - Etape 3: Merger les changements proposés et mettre à jour le serveur
-
   git checkout master
   git merge ticket-2
   git push origin master
   git branch -d ticket-2
 
 how do I change the remote a git branch is tracking?
-
   git branch --set-upstream topic/gitdoc origin/topic/gitdoc
 
 === remame remote ===
-
   git remote rename origin old-origin
   git remote rename new-origin origin
 
 
 === Rename url remote ===
-
   git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
 
 
 === Ajout d'un remote sur une clef ===
-
   laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
   laurent@debian:/media/LKAPPEL/GIT$ cd dev/test1/
   laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls

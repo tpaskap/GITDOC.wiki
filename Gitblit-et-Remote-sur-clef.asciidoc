@@ -1,0 +1,311 @@
+== Test ==
+
+=== Amorcer un projet sous Gitblit ===
+
+Empty Repository
+
+doc/projdoc.git is an empty repository and can not be viewed by Gitblit.
+
+Please push some commits to
+[push authentifié] URL
+ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+
+After you have pushed commits you may refresh this page to view your repository.
+Git Command-Line Syntax
+If you do not have a local Git repository, then you should clone this repository, commit some files, and then push your commits back to Gitblit.
+
+git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+
+If you already have a local Git repository with commits, then you may add this repository as a remote and push to it.
+
+git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+git push -u origin --all
+git push -u origin --tags
+
+If your repository is meant to be kept in sync with an upstream repository, then you may add it.
+
+git remote add upstream <upstream repository url>
+
+Learn Git
+If you are unsure how to use this information, consider reviewing the Git Community Book or Pro Git for a better understanding on how to use Git.
+
+laurent@debian:~$ ssh -l laurent -p 29418 192.168.0.100
+Password authentication
+Password:
+
+ Gitblit v1.5.1
+
+
+ Hi Laurent, you have successfully connected over SSH.
+ Interactive shells are not available.
+
+   client:   SSH-2.0-OpenSSH_6.0p1 Debian-4+deb7u2
+
+
+
+ You may clone a repository with the following Git syntax:
+
+   git clone ssh://laurent@DiskStation:29418/REPOSITORY.git
+
+ You may upload an SSH public key with the following syntax:
+
+   cat ~/.ssh/id_rsa.pub | ssh -l laurent -p 29418 DiskStation keys add
+
+
+Available commands are:
+
+   version   Display the Gitblit version
+
+Available command dispatchers are:
+
+   git       Git repository commands
+   keys      SSH public key management commands
+   plugin*   Plugin management commands
+
+See 'COMMAND --help' for more information.
+
+Connection to 192.168.0.100 closed.
+
+  laurent@debian:~$
+
+  14:30 $ git branch -avv
+
+----
+* master                            0d80b90 [nas/master] fix README
+  topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
+  topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
+  remotes/nas/master                0d80b90 fix README
+  remotes/nas/topic/gitdoc          2808982 ignore fichiers générés
+  remotes/nas/topic/gitslide        2808982 ignore fichiers générés
+  remotes/origin/fix/README         0d80b90 fix README
+  remotes/origin/fix/deckjs_backend 0bb0102 fix backend desk.js
+  remotes/origin/master             0d80b90 fix README
+  remotes/origin/topic/container    a8967ca lien cvs wiki et marge
+  remotes/origin/topic/extfile      505c451 on change l'extension .rst en .adoc
+  remotes/origin/topic/gitdoc       0d5319e Slide dans iframe
+  remotes/origin/topic/gitslide     2808982 ignore fichiers générés
+  remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
+  remotes/origin/topic/sortfile     912bebd trie modules et fichiers
+----
+
+  14:38 $ git branch master --set-upstream origin/master
+  Branch master set up to track remote branch master from origin.
+
+  14:39 $ git branch -avv
+
+----
+* master                            0d80b90 [origin/master] fix README
+  topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
+  topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
+  remotes/nas/master                0d80b90 fix README
+  remotes/nas/topic/gitdoc          2808982 ignore fichiers générés
+  remotes/nas/topic/gitslide        2808982 ignore fichiers générés
+  remotes/origin/fix/README         0d80b90 fix README
+  remotes/origin/fix/deckjs_backend 0bb0102 fix backend desk.js
+  remotes/origin/master             0d80b90 fix README
+  remotes/origin/topic/container    a8967ca lien cvs wiki et marge
+  remotes/origin/topic/extfile      505c451 on change l'extension .rst en .adoc
+  remotes/origin/topic/gitdoc       0d5319e Slide dans iframe
+  remotes/origin/topic/gitslide     2808982 ignore fichiers générés
+  remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
+  remotes/origin/topic/sortfile     912bebd trie modules et fichiers
+----
+
+=== Implementer un ticket ===
+
+  $> git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+  $> cd projdoc
+  $> git checkout -b ticket/2 origin/master
+  ...
+  $> git push --set-upstream origin ticket/2
+
+=== Tester et Approuver un ticket ===
+
+Vous pouvez checkout et tester ces changements localement depuis votre clone de ce dépôt.
+Git
+
+- Etape 1: Fetch the current patchset  run this from your project directory
+
+  git fetch origin
+
+- Etape 2: Checkout the patchset to a new branch and review
+
+  git checkout ticket/2 && git pull --ff-only
+  OR
+  git checkout ticket/2 && git reset --hard origin/ticket/2
+
+=== Merger un ticket ===
+
+Ce patchset peut être automatiquement fusionné (mergé) vers master.
+Ce patchset peut aussi être fusionné (mergé) vers master depuis la ligne de commande.
+Merging via command line
+
+If you do not want to use the merge button or an automatic merge cannot be performed, you can perform a manual merge on the command line.
+
+- Etape 1: Check out a new branch to review the changes  run this from your project directory
+
+  git checkout -b ticket-2 master
+
+- Etape 2: Apportez les changements et les avis proposés
+
+  git pull origin ticket/2
+
+- Etape 3: Merger les changements proposés et mettre à jour le serveur
+
+  git checkout master
+  git merge ticket-2
+  git push origin master
+  git branch -d ticket-2
+
+how do I change the remote a git branch is tracking?
+
+  git branch --set-upstream topic/gitdoc origin/topic/gitdoc
+
+=== remame remote ===
+
+  git remote rename origin old-origin
+  git remote rename new-origin origin
+
+
+=== Rename url remote ===
+
+  git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
+
+
+=== Ajout d'un remote sur une clef ===
+
+  laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
+  laurent@debian:/media/LKAPPEL/GIT$ cd dev/test1/
+  laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
+  laurent@debian:/media/LKAPPEL/GIT/dev/test1$ git init --bare
+  Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test1/
+  laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
+  branches  config  description  HEAD  hooks  info  objects  refs
+
+  ✔ ~/WORKDIR/test1 [master|✔]
+  08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
+
+  ✔ ~/WORKDIR/test1 [master|✔]
+  08:59 $ git remote -v
+  key	file:///media/LKAPPEL/GIT/dev/test1 (fetch)
+  key	file:///media/LKAPPEL/GIT/dev/test1 (push)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test1.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test1.git (push)
+
+  ✔ ~/WORKDIR/test1 [master|✔]
+  08:51 $ git branch -avv
+  * master                934db47 [origin/master] new file:   README.md
+    remotes/origin/master 934db47 new file:   README.md
+
+  ✔ ~/WORKDIR/test1 [master|✔]
+  09:03 $ git push -u key master
+  Counting objects: 3, done.
+  Writing objects: 100% (3/3), 261 bytes, done.
+  Total 3 (delta 0), reused 0 (delta 0)
+  Unpacking objects: 100% (3/3), done.
+  To file:///media/LKAPPEL/GIT/dev/test1
+   * [new branch]      master -> master
+  Branch master set up to track remote branch master from key.
+
+  ✔ ~/WORKDIR/test1 [master|✔]
+  09:04 $ git branch -avv
+  * master                934db47 [key/master] new file:   README.md
+    remotes/key/master    934db47 new file:   README.md
+    remotes/origin/master 934db47 new file:   README.md
+  ✔ ~/WORKDIR/test1 [master|✔]
+
+  laurent@debian:/media/LKAPPEL/GIT/dev/test2$ git init --bare
+  Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test2/
+  laurent@debian:/media/LKAPPEL/GIT/dev/test2$ ls
+  branches  config  description  HEAD  hooks  info  objects  refs
+
+
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:14 $ git remote -v
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
+
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:15 $ git remote add key file:///media/LKAPPEL/GIT/dev/test2
+
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:15 $ git remote -v
+  key	file:///media/LKAPPEL/GIT/dev/test2 (fetch)
+  key	file:///media/LKAPPEL/GIT/dev/test2 (push)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
+
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:15 $ git push -u key master
+  Counting objects: 14, done.
+  Compressing objects: 100% (6/6), done.
+  Writing objects: 100% (14/14), 1.31 KiB, done.
+  Total 14 (delta 0), reused 0 (delta 0)
+  Unpacking objects: 100% (14/14), done.
+  To file:///media/LKAPPEL/GIT/dev/test2
+   * [new branch]      master -> master
+  Branch master set up to track remote branch master from key.
+
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:16 $ git push -u key --all
+  Total 0 (delta 0), reused 0 (delta 0)
+  To file:///media/LKAPPEL/GIT/dev/test2
+   * [new branch]      ticket/1 -> ticket/1
+   * [new branch]      ticket/2 -> ticket/2
+   * [new branch]      ticket/3 -> ticket/3
+  Branch master set up to track remote branch master from key.
+  Branch ticket/1 set up to track remote branch ticket/1 from key.
+  Branch ticket/2 set up to track remote branch ticket/2 from key.
+  Branch ticket/3 set up to track remote branch ticket/3 from key.
+
+  ✔ ~/WORKDIR/test2 [master|✔]
+  09:16 $ git branch -avv
+  * master                  2b09719 [key/master] Merged #3 "ticket pour creer une nouvelle branche"
+    ticket/1                4cc3244 [key/ticket/1] modified:   LISEZMOI.md
+    ticket/2                addb97a [key/ticket/2] upcase text
+    ticket/3                2594c6b [key/ticket/3] lowcase test2d
+    remotes/key/master      2b09719 Merged #3 "ticket pour creer une nouvelle branche"
+    remotes/key/ticket/1    4cc3244 modified:   LISEZMOI.md
+    remotes/key/ticket/2    addb97a upcase text
+    remotes/key/ticket/3    2594c6b lowcase test2d
+    remotes/origin/master   2b09719 Merged #3 "ticket pour creer une nouvelle branche"
+    remotes/origin/ticket/1 4cc3244 modified:   LISEZMOI.md
+    remotes/origin/ticket/3 2594c6b lowcase test2d
+
+  laurent@debian:~/WORKDIR$ cd app1/
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git remote -v
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
+
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git remote add key file:///media/LKAPPEL/GIT/dev/app1
+
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git remote -v
+  key	file:///media/LKAPPEL/GIT/dev/app1 (fetch)
+  key	file:///media/LKAPPEL/GIT/dev/app1 (push)
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (fetch)
+  origin	ssh://laurent@192.168.0.100:29418/dev/app1.git (push)
+
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git branch -avv
+  * master                265944a [origin/master] new file:   postinit.json
+    remotes/origin/master 265944a new file:   postinit.json
+
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git push -u key --all
+  Counting objects: 3, done.
+  Compressing objects: 100% (2/2), done.
+  Writing objects: 100% (3/3), 471 bytes, done.
+  Total 3 (delta 0), reused 0 (delta 0)
+  Unpacking objects: 100% (3/3), done.
+  To file:///media/LKAPPEL/GIT/dev/app1
+   * [new branch]      master -> master
+  Branch master set up to track remote branch master from key.
+
+  ✔ ~/WORKDIR/app1 [master|✔]
+  09:19 $ git branch -avv
+  * master                265944a [key/master] new file:   postinit.json
+    remotes/key/master    265944a new file:   postinit.json
+    remotes/origin/master 265944a new file:   postinit.json

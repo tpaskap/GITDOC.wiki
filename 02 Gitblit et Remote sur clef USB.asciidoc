@@ -61,7 +61,6 @@ Connection to 192.168.0.100 closed.
 
   laurent@debian:~$
   14:30 $ git branch -avv
-
   * master                            0d80b90 [nas/master] fix README
     topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
     topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés

@@ -62,46 +62,41 @@ Connection to 192.168.0.100 closed.
   laurent@debian:~$
   14:30 $ git branch -avv
 
-----
-* master                            0d80b90 [nas/master] fix README
-  topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
-  topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
-  remotes/nas/master                0d80b90 fix README
-  remotes/nas/topic/gitdoc          2808982 ignore fichiers générés
-  remotes/nas/topic/gitslide        2808982 ignore fichiers générés
-  remotes/origin/fix/README         0d80b90 fix README
-  remotes/origin/fix/deckjs_backend 0bb0102 fix backend desk.js
-  remotes/origin/master             0d80b90 fix README
-  remotes/origin/topic/container    a8967ca lien cvs wiki et marge
-  remotes/origin/topic/extfile      505c451 on change l'extension .rst en .adoc
-  remotes/origin/topic/gitdoc       0d5319e Slide dans iframe
-  remotes/origin/topic/gitslide     2808982 ignore fichiers générés
-  remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
-  remotes/origin/topic/sortfile     912bebd trie modules et fichiers
-----
+  * master                            0d80b90 [nas/master] fix README
+    topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
+    topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
+    remotes/nas/master                0d80b90 fix README
+    remotes/nas/topic/gitdoc          2808982 ignore fichiers générés
+    remotes/nas/topic/gitslide        2808982 ignore fichiers générés
+    remotes/origin/fix/README         0d80b90 fix README
+    remotes/origin/fix/deckjs_backend 0bb0102 fix backend desk.js
+    remotes/origin/master             0d80b90 fix README
+    remotes/origin/topic/container    a8967ca lien cvs wiki et marge
+    remotes/origin/topic/extfile      505c451 on change l'extension .rst en .adoc
+    remotes/origin/topic/gitdoc       0d5319e Slide dans iframe
+    remotes/origin/topic/gitslide     2808982 ignore fichiers générés
+    remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
+    remotes/origin/topic/sortfile     912bebd trie modules et fichiers
 
   14:38 $ git branch master --set-upstream origin/master
   Branch master set up to track remote branch master from origin.
 
   14:39 $ git branch -avv
-
-----
-* master                            0d80b90 [origin/master] fix README
-  topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
-  topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
-  remotes/nas/master                0d80b90 fix README
-  remotes/nas/topic/gitdoc          2808982 ignore fichiers générés
-  remotes/nas/topic/gitslide        2808982 ignore fichiers générés
-  remotes/origin/fix/README         0d80b90 fix README
-  remotes/origin/fix/deckjs_backend 0bb0102 fix backend desk.js
-  remotes/origin/master             0d80b90 fix README
-  remotes/origin/topic/container    a8967ca lien cvs wiki et marge
-  remotes/origin/topic/extfile      505c451 on change l'extension .rst en .adoc
-  remotes/origin/topic/gitdoc       0d5319e Slide dans iframe
-  remotes/origin/topic/gitslide     2808982 ignore fichiers générés
-  remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
-  remotes/origin/topic/sortfile     912bebd trie modules et fichiers
-----
+  * master                            0d80b90 [origin/master] fix README
+    topic/gitdoc                      2808982 [nas/topic/gitdoc] ignore fichiers générés
+    topic/gitslide                    2808982 [nas/topic/gitslide] ignore fichiers générés
+    remotes/nas/master                0d80b90 fix README
+    remotes/nas/topic/gitdoc          2808982 ignore fichiers générés
+    remotes/nas/topic/gitslide        2808982 ignore fichiers générés
+    remotes/origin/fix/README         0d80b90 fix README
+    remotes/origin/fix/deckjs_backend 0bb0102 fix backend desk.js
+    remotes/origin/master             0d80b90 fix README
+    remotes/origin/topic/container    a8967ca lien cvs wiki et marge
+    remotes/origin/topic/extfile      505c451 on change l'extension .rst en .adoc
+    remotes/origin/topic/gitdoc       0d5319e Slide dans iframe
+    remotes/origin/topic/gitslide     2808982 ignore fichiers générés
+    remotes/origin/topic/reorganise   71468d5 differenciation des modules : SLIDE != INSTALL
+    remotes/origin/topic/sortfile     912bebd trie modules et fichiers
 
 === Implementer un ticket ===
 
@@ -117,11 +112,9 @@ Vous pouvez checkout et tester ces changements localement depuis votre clone de 
 Git
 
 - Etape 1: Fetch the current patchset  run this from your project directory
-
   git fetch origin
 
 - Etape 2: Checkout the patchset to a new branch and review
-
   git checkout ticket/2 && git pull --ff-only
   OR
   git checkout ticket/2 && git reset --hard origin/ticket/2

@@ -19,7 +19,7 @@ If you do not have a local Git repository, then you should clone this repository
 
 If you already have a local Git repository with commits, then you may add this repository as a remote and push to it.
 
-[source,shell]
+[source,sh]
 ----
   git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
   git push -u origin --all

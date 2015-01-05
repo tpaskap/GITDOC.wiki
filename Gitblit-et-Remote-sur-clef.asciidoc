@@ -7,24 +7,28 @@ Empty Repository
 doc/projdoc.git is an empty repository and can not be viewed by Gitblit.
 
 Please push some commits to
-[push authentifié] URL
-ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+
+  [push authentifié] URL
+  ssh://laurent@192.168.0.100:29418/doc/projdoc.git
 
 After you have pushed commits you may refresh this page to view your repository.
 Git Command-Line Syntax
 If you do not have a local Git repository, then you should clone this repository, commit some files, and then push your commits back to Gitblit.
 
-git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+  git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
 
 If you already have a local Git repository with commits, then you may add this repository as a remote and push to it.
 
-git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
-git push -u origin --all
-git push -u origin --tags
+[source,shell]
+----
+  git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+  git push -u origin --all
+  git push -u origin --tags
+----
 
 If your repository is meant to be kept in sync with an upstream repository, then you may add it.
 
-git remote add upstream <upstream repository url>
+  git remote add upstream <upstream repository url>
 
 Learn Git
 If you are unsure how to use this information, consider reviewing the Git Community Book or Pro Git for a better understanding on how to use Git.

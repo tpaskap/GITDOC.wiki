@@ -144,6 +144,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   git pull origin ticket/2
 
 - Etape 3: Merger les changements proposés et mettre à jour le serveur
+  
   git checkout master
   git merge ticket-2
   git push origin master
@@ -152,13 +153,16 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 == Ajout d'un remote nommé key sur une clef ==
 
 === how do I change the remote a git branch is tracking? ===
+
   git branch --set-upstream topic/gitdoc origin/topic/gitdoc
 
 === Remame remote ===
+ 
   git remote rename origin old-origin
   git remote rename new-origin origin
 
 === Rename url remote ===
+ 
   git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
 
   laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1

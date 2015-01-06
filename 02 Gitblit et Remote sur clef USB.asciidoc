@@ -152,18 +152,22 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 
 == Ajout d'un remote nommé key sur une clef ==
 
-=== how do I change the remote a git branch is tracking? ===
+=== Utile ===
+
+- How do I change the remote a git branch is tracking? ===
 
   git branch --set-upstream topic/gitdoc origin/topic/gitdoc
 
-=== Remame remote ===
- 
+- Remame remote
+
   git remote rename origin old-origin
   git remote rename new-origin origin
 
-=== Rename url remote ===
+- Rename url remote
  
-  git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc
+  git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc.git
+
+=== Création d'un repository bare sur clef ===
 
   laurent@debian:/media/LKAPPEL/GIT$ mkdir -p dev/test1
   laurent@debian:/media/LKAPPEL/GIT$ cd dev/test1/
@@ -173,8 +177,12 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
   branches  config  description  HEAD  hooks  info  objects  refs
 
+=== Référencer de repository bare dans le repertoire de travail ===
+
   ✔ ~/WORKDIR/test1 [master|✔]
   08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
+
+=== Vérifier ===
 
   ✔ ~/WORKDIR/test1 [master|✔]
   08:59 $ git remote -v
@@ -187,6 +195,10 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   08:51 $ git branch -avv
   * master                934db47 [origin/master] new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
+
+NOTE: On voit que master suit la branche master du remote origin
+
+=== Push sur la clef d'une branche : master ===
 
   ✔ ~/WORKDIR/test1 [master|✔]
   09:03 $ git push -u key master
@@ -203,7 +215,11 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   * master                934db47 [key/master] new file:   README.md
     remotes/key/master    934db47 new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
-  ✔ ~/WORKDIR/test1 [master|✔]
+
+NOTE: Maintenant, on voit que master suit la branche master du remote key
+
+
+=== Push sur la clef de plusieurs branches : master puis ticket/1, ticket/2, ticket/3 ===
 
   laurent@debian:/media/LKAPPEL/GIT/dev/test2$ git init --bare
   Initialized empty Git repository in /media/LKAPPEL/GIT/dev/test2/
@@ -226,7 +242,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   origin        ssh://laurent@192.168.0.100:29418/dev/test2.git (push)
 
   ✔ ~/WORKDIR/test2 [master|✔]
-  09:15 $ git push -u *key* master
+  09:15 $ git push -u key master
   Counting objects: 14, done.
   Compressing objects: 100% (6/6), done.
   Writing objects: 100% (14/14), 1.31 KiB, done.
@@ -261,6 +277,8 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
     remotes/origin/master   2b09719 Merged #3 "ticket pour creer une nouvelle branche"
     remotes/origin/ticket/1 4cc3244 modified:   LISEZMOI.md
     remotes/origin/ticket/3 2594c6b lowcase test2d
+
+=== An autre Push pour la route  ===
 
   laurent@debian:~/WORKDIR$ cd app1/
   ✔ ~/WORKDIR/app1 [master|✔]

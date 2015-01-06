@@ -1,6 +1,6 @@
 == Amorcer un projet sous Gitblit ==
 
-=== Installer sa clef publique ===
+Etape 1 : Installer sa clef publique
 
 laurent@debian:~$ ssh -l laurent -p 29418 192.168.0.100
 Password authentication
@@ -13,10 +13,10 @@ Password:
    client:   SSH-2.0-OpenSSH_6.0p1 Debian-4+deb7u2
 
  You may clone a repository with the following Git syntax:
-   git clone ssh://laurent@DiskStation:29418/REPOSITORY.git
+   $> git clone ssh://laurent@DiskStation:29418/REPOSITORY.git
 
  You may upload an SSH public key with the following syntax:
-   cat ~/.ssh/id_rsa.pub | ssh -l laurent -p 29418 DiskStation keys add
+   $> cat ~/.ssh/id_rsa.pub | ssh -l laurent -p 29418 DiskStation keys add
 
 Available commands are:
    version   Display the Gitblit version
@@ -30,7 +30,8 @@ See 'COMMAND --help' for more information.
 
 Connection to 192.168.0.100 closed.
 
-=== Depuis l'interface WEB Gitblit, créer un nouveau dépot vide ===
+
+Etape 2 : Depuis l'interface WEB Gitblit, créer un nouveau dépot vide
 
 Empty Repository
 
@@ -45,20 +46,17 @@ After you have pushed commits you may refresh this page to view your repository.
 Git Command-Line Syntax
 If you do not have a local Git repository, then you should clone this repository, commit some files, and then push your commits back to Gitblit.
 
-  git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+  $> git clone ssh://laurent@192.168.0.100:29418/doc/projdoc.git
 
 If you already have a local Git repository with commits, then you may add this repository as a remote and push to it.
 
-[source,sh]
---------------------------------------------------------------------------
-git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
-git push -u origin --all
-git push -u origin --tags
---------------------------------------------------------------------------
+  $> git remote add origin ssh://laurent@192.168.0.100:29418/doc/projdoc.git
+  $> git push -u origin --all
+  $> git push -u origin --tags
 
 If your repository is meant to be kept in sync with an upstream repository, then you may add it.
 
-  git remote add upstream <upstream repository url>
+  $> git remote add upstream <upstream repository url>
 
 Learn Git
 If you are unsure how to use this information, consider reviewing the Git Community Book or Pro Git for a better understanding on how to use Git.
@@ -119,13 +117,13 @@ Vous pouvez faire un checkout et tester ces changements localement depuis votre 
 
 - Etape 1: Fetch the current patchset  run this from your project directory
   
-  git fetch origin
+  $> git fetch origin
 
 - Etape 2: Checkout the patchset to a new branch and review
   
-  git checkout ticket/2 && git pull --ff-only
+  $> git checkout ticket/2 && git pull --ff-only
   OR
-  git checkout ticket/2 && git reset --hard origin/ticket/2
+  $> git checkout ticket/2 && git reset --hard origin/ticket/2
 
 === Merger un ticket ===
 
@@ -137,18 +135,18 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 - Etape 1: Check out a new branch to review the changes
   Run this from your project directory
   
-  git checkout -b ticket-2 master
+  $> git checkout -b ticket-2 master
 
 - Etape 2: Apportez les changements et les avis proposés
   
-  git pull origin ticket/2
+  $> git pull origin ticket/2
 
 - Etape 3: Merger les changements proposés et mettre à jour le serveur
   
-  git checkout master
-  git merge ticket-2
-  git push origin master
-  git branch -d ticket-2
+  $> git checkout master
+  $> git merge ticket-2
+  $> git push origin master
+  $> git branch -d ticket-2
 
 == Ajout d'un remote nommé key sur une clef ==
 
@@ -160,12 +158,12 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
 
 - Remame remote
 
-  git remote rename origin old-origin
-  git remote rename new-origin origin
+  $> git remote rename origin old-origin
+  $> git remote rename new-origin origin
 
 - Rename url remote
  
-  git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc.git
+  $> git remote set-url origin file:///media/LKAPPEL/GIT/doc/projdoc.git
 
 === Création d'un repository bare sur clef ===
 
@@ -177,7 +175,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   laurent@debian:/media/LKAPPEL/GIT/dev/test1$ ls
   branches  config  description  HEAD  hooks  info  objects  refs
 
-=== Référencer de repository bare dans le repertoire de travail ===
+=== Référencer de repository bare dans le répertoire de travail ===
 
   ✔ ~/WORKDIR/test1 [master|✔]
   08:50 $  git remote add key file:///media/LKAPPEL/GIT/dev/test1
@@ -196,8 +194,7 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   * master                934db47 [origin/master] new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
 
-[NOTE] 
-On voit que master suit la branche master du remote origin
+NOTE: On voit que master suit la branche master du remote origin
 
 === Push sur la clef d'une branche : master ===
 
@@ -217,9 +214,7 @@ On voit que master suit la branche master du remote origin
     remotes/key/master    934db47 new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
 
-[NOTE] 
-Maintenant, on voit que master suit la branche master du remote key
-
+NOTE: Maintenant, on voit que master suit la branche master du remote key
 
 === Push sur la clef de plusieurs branches : master puis ticket/1, ticket/2, ticket/3 ===
 
@@ -280,7 +275,7 @@ Maintenant, on voit que master suit la branche master du remote key
     remotes/origin/ticket/1 4cc3244 modified:   LISEZMOI.md
     remotes/origin/ticket/3 2594c6b lowcase test2d
 
-=== An autre Push pour la route  ===
+=== Un autre Push pour la route  ===
 
   laurent@debian:~/WORKDIR$ cd app1/
   ✔ ~/WORKDIR/app1 [master|✔]

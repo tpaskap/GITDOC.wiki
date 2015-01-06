@@ -196,7 +196,8 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
   * master                934db47 [origin/master] new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
 
-[NOTE] On voit que master suit la branche master du remote origin
+[NOTE] 
+On voit que master suit la branche master du remote origin
 
 === Push sur la clef d'une branche : master ===
 
@@ -216,7 +217,8 @@ If you do not want to use the merge button or an automatic merge cannot be perfo
     remotes/key/master    934db47 new file:   README.md
     remotes/origin/master 934db47 new file:   README.md
 
-[NOTE] Maintenant, on voit que master suit la branche master du remote key
+[NOTE] 
+Maintenant, on voit que master suit la branche master du remote key
 
 
 === Push sur la clef de plusieurs branches : master puis ticket/1, ticket/2, ticket/3 ===

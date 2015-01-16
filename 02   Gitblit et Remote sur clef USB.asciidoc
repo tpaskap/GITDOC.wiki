@@ -1,3 +1,7 @@
+== creer une paire de clef public/privée ==
+
+  $>ssh-keygen -t rsa -C "nom@email.com"
+
 == Amorcer un projet sous Gitblit ==
 
 Etape 1 : Installer sa clef publique
